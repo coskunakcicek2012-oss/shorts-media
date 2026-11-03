@@ -1,0 +1,60 @@
+# Skills-Audit: skills.sh Top-Skills (> 700.000 Installationen)
+
+**Stand:** 2026-11-03 · **Quelle der Zahlen:** [LinklyAI/best-skills](https://github.com/LinklyAI/best-skills) – tagesaktueller Export der skills.sh-Installationszahlen (`data/2026-11-03/rankings/top-installs.csv`).
+skills.sh selbst war aus der Cloud-Umgebung nicht erreichbar (Netzwerk-Policy), daher dieser Umweg. Stichprobe: `find-skills` = 4.174.762 Installationen, deckt sich mit der skills.sh-Startseite (~4,2 Mio.).
+
+**Ergebnis:** 52 Skills liegen über 700k. **5 davon installiert**, 47 bewusst nicht installiert (schon vorhanden, nicht relevant oder Risiko).
+
+## Installiert (in `.claude/skills/`, gilt automatisch für jede Claude-Code-Session in diesem Repo)
+
+| Skill | Quelle | Installs | Warum wir ihn brauchen |
+|---|---|---|---|
+| `hyperframes` | heygen-com/hyperframes @ `1071ff3` | 1.348.933 | Kern-Skill: Videos (auch Vertikal/Shorts, Captions, Titel) als HTML bauen und rendern. Der HyperFrames-Connector sagt selbst: In Claude Code nur mit diesen lokalen Skills nutzbar (`compose`/`render_video` sind dort gesperrt). |
+| `hyperframes-cli` | heygen-com/hyperframes @ `1071ff3` | 1.387.516 | CLI-Bedienung: anlegen, prüfen, Vorschau, lokal/Cloud rendern. |
+| `hyperframes-registry` | heygen-com/hyperframes @ `1071ff3` | 1.144.900 | ~450 fertige Bausteine: Übergänge, Kinetic Type, Captions, Overlays. |
+| `media-use` | heygen-com/hyperframes @ `1071ff3` | 1.259.170 | Musik, SFX, Voiceover, Bilder, Transkripte für die Videos. |
+| `frontend-design` | anthropics/skills @ `ca45fc4` | 1.066.774 | Offizieller Anthropic-Skill für hochwertige Web-/Landingpage-Designs. Haben wir bisher nicht. |
+
+Alle Dateien sind 1:1 mit dem geprüften Upstream-Stand identisch (per `diff -r` geprüft). Lizenz: Apache-2.0 (beide).
+
+**Hinweise zu den HyperFrames-Skills**
+- `hyperframes-animation`, `hyperframes-core`, `hyperframes-creative` (ebenfalls > 900k) wurden von HeyGen offiziell eingestellt und in `hyperframes` und `media-use` zusammengeführt (Beleg: `packages/cli/src/utils/skillsManifest.ts`, `RETIRED_DOMAIN_SKILLS`). Mit den installierten Skills sind sie also abgedeckt.
+- `media-use` sendet Nutzungsdaten an PostHog. Ohne HeyGen-Login sind sie anonym, nach dem Login sind sie mit E-Mail und Username des HeyGen-Kontos verknüpft. Abschalten mit der Umgebungsvariable `HYPERFRAMES_NO_TELEMETRY=1` oder `DO_NOT_TRACK=1`. Das ist in `.claude/settings.json` bereits gesetzt.
+- `media-use` liest Keys auch aus einer `.env`-Datei im Projekt oder in übergeordneten Ordnern. Keys also nur gezielt dort ablegen.
+- Für HeyGen-Funktionen (Avatar, HeyGen-TTS, Cloud-Render) braucht es `HEYGEN_API_KEY`. Optional sind `ELEVENLABS_API_KEY` und `GEMINI_API_KEY`. Ohne Keys laufen die lokalen/kostenlosen Wege.
+
+## Nicht installiert – mit Begründung
+
+### Schon vorhanden (Duplikat)
+| Skill | Installs | Vorhanden als |
+|---|---|---|
+| find-skills (vercel-labs) | 4.174.762 | `anthropic-skills:find-skills` |
+| grill-me (mattpocock) | 1.483.241 | `anthropic-skills:grilling` |
+| grilling (mattpocock) | 1.041.265 | `anthropic-skills:grilling` |
+| handoff (mattpocock) | 1.086.343 | `anthropic-skills:handoff` |
+| agent-browser (vercel-labs) | 1.347.594 | browser-use-Plugin + Playwright/Chromium sind vorinstalliert |
+| hyperframes-animation / -core / -creative (heygen-com) | 1.005.122 / 930.805 / 916.856 | Eingestellt, Inhalt steckt jetzt in `hyperframes` + `media-use` (installiert) |
+| reddit-automation (flowkit-labs) | 1.217.031 | `social-media-skills:reddit-marketing`. Der Skill selbst ist seriös (MIT, mit Offenlegungspflicht), enthält aber Werbelinks zu doany.ai. |
+
+### Riskant bzw. Duplikat mit Kostenfalle – bewusst NICHT installiert
+| Skill | Installs | Grund |
+|---|---|---|
+| ai-video-generation, ai-image-generation, ai-avatar-video, twitter-automation (101-skills/superpowers) | je ~937k | (1) Sie brauchen den Drittanbieter-Account inference.sh (`belt login`, kostenpflichtig) und eine Installation per `curl … \| sh`. (2) Alle vier zeigen fast identische Zahlen und identisches Wachstum (+60 %/Woche). Das deutet auf künstlich hochgetriebene Zahlen hin. (3) Wir haben dafür schon Higgsfield, Canva, ElevenLabs, vidIQ und `social-media-skills:ai-video`/`veo-3`/`kling`/`heygen`. |
+
+### Nicht relevant für ein Shorts-/Media-Unternehmen
+| Skills | Installs | Grund |
+|---|---|---|
+| grill-with-docs, improve-codebase-architecture, tdd, setup-matt-pocock-skills, triage, prototype, domain-modeling, teach, codebase-design, diagnosing-bugs (mattpocock) | 0,88–1,27 Mio. | Reine Softwareentwicklungs-Workflows. Für Dev-Arbeit sind die `engineering:*`-Skills vorhanden. |
+| vercel-react-best-practices (vercel-labs) | 864.653 | Nur bei eigener React/Next.js-App relevant. |
+| design-mobile-apps (designed-by-ai), ui-taste (uizze.sh) | 1,19 Mio. / 929k | App-/UI-Design. Wir bauen keine Apps. `frontend-design` + `design:*` decken Web ab. |
+| lark-* (21 Skills, open.feishu.cn) | je ~840–845k | Nur für Feishu/Lark (chinesische Office-Suite). Wir nutzen Google Workspace, Notion und monday.com. |
+
+## Optional (nicht in den Top 50, aber im selben HeyGen-Paket und sehr passend für Shorts)
+`reverse-any-video` (ein virales Video als editierbares Projekt nachbauen), `style-sampling` (Episoden im bewährten Explainer-Stil), `slideshow`, `figma`, `remotion-to-hyperframes`. Bei Bedarf einfach aus `heygen-com/hyperframes/skills/` dazukopieren.
+
+## Aktualisieren
+```bash
+npx skills add https://github.com/heygen-com/hyperframes --skill hyperframes --skill hyperframes-cli --skill hyperframes-registry --skill media-use
+npx skills add https://github.com/anthropics/skills --skill frontend-design
+```
+(Oder Repo klonen und die Ordner aus `skills/` nach `.claude/skills/` kopieren. Vorher den Diff ansehen.)
