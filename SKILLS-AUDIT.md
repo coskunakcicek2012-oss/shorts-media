@@ -28,7 +28,7 @@ Alle Dateien sind 1:1 mit dem geprüften Upstream-Stand identisch (per `diff -r`
 ### Schon vorhanden (Duplikat)
 | Skill | Installs | Vorhanden als |
 |---|---|---|
-| find-skills (vercel-labs) | 4.174.762 | `anthropic-skills:find-skills` |
+| find-skills (vercel-labs) | 4.174.762 | Auf Wunsch trotzdem installiert (2026-11-25, `.agents/skills/find-skills`, Commit `57217cf`), parallel zu `anthropic-skills:find-skills` |
 | grill-me (mattpocock) | 1.483.241 | `anthropic-skills:grilling` |
 | grilling (mattpocock) | 1.041.265 | `anthropic-skills:grilling` |
 | handoff (mattpocock) | 1.086.343 | `anthropic-skills:handoff` |
