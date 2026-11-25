@@ -58,3 +58,7 @@ npx skills add https://github.com/heygen-com/hyperframes --skill hyperframes --s
 npx skills add https://github.com/anthropics/skills --skill frontend-design
 ```
 (Oder Repo klonen und die Ordner aus `skills/` nach `.claude/skills/` kopieren. Vorher den Diff ansehen.)
+
+## Update 2026-11-25
+- **HyperFrames läuft jetzt als Plugin** (`hyperframes@hyperframes`, Version 0.9.94, Marktplatz `heygen-com/hyperframes`), eingetragen in `.claude/settings.json`. Jede Session in diesem Repo lädt es automatisch. Es bringt alle 9 HyperFrames-Skills mit und hält sie automatisch aktuell. Die bisherigen Einzelkopien in `.claude/skills/` (hyperframes, hyperframes-cli, hyperframes-registry, media-use) sind entfernt, damit nichts doppelt vorliegt.
+- **`connect-apps-plugin/`** (Composio, aus `ComposioHQ/awesome-claude-skills` @ `be2a406`) liegt nur griffbereit im Repo und ist **nicht aktiviert**. Er speichert den Composio-API-Schlüssel unverschlüsselt in `~/.mcp.json`. Composio ist bereits als claude.ai-Connector verbunden. Nutzung nur lokal: `claude --plugin-dir ./connect-apps-plugin`, Schlüssel nur im Terminal eingeben.
