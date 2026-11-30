@@ -62,3 +62,12 @@ npx skills add https://github.com/anthropics/skills --skill frontend-design
 ## Update 2026-11-25
 - **HyperFrames läuft jetzt als Plugin** (`hyperframes@hyperframes`, Version 0.9.94, Marktplatz `heygen-com/hyperframes`), eingetragen in `.claude/settings.json`. Jede Session in diesem Repo lädt es automatisch. Es bringt alle 9 HyperFrames-Skills mit und hält sie automatisch aktuell. Die bisherigen Einzelkopien in `.claude/skills/` (hyperframes, hyperframes-cli, hyperframes-registry, media-use) sind entfernt, damit nichts doppelt vorliegt.
 - **`connect-apps-plugin/`** (Composio, aus `ComposioHQ/awesome-claude-skills` @ `be2a406`) liegt nur griffbereit im Repo und ist **nicht aktiviert**. Er speichert den Composio-API-Schlüssel unverschlüsselt in `~/.mcp.json`. Composio ist bereits als claude.ai-Connector verbunden. Nutzung nur lokal: `claude --plugin-dir ./connect-apps-plugin`, Schlüssel nur im Terminal eingeben.
+
+## Update 2026-11-30 – anthropics/skills (@ `e4bb5d9`)
+Neu installiert in `.claude/skills/` (Apache-2.0, 1:1 vom Original, geprüft – kein Netzwerkzugriff, keine Installationsskripte):
+- `canvas-design` – Poster, Cover, Grafiken als PNG/PDF (inkl. Schriften).
+- `theme-factory` – 10 fertige Farb-/Schrift-Themes für Slides, Dokumente, Landingpages.
+- `slack-gif-creator` – animierte GIFs bauen (auch für Social Media nutzbar; braucht Python-Pakete pillow, imageio, numpy).
+
+Bereits vorhanden, daher nicht installiert: `docx`, `pdf`, `pptx`, `xlsx`, `skill-creator` (als `anthropic-skills:*`), `claude-api` (eingebaut), `frontend-design` (im Repo, identisch mit neuestem Stand).
+Nicht relevant: `brand-guidelines` (nur Anthropic-Markenfarben), `algorithmic-art`, `mcp-builder`, `web-artifacts-builder`, `webapp-testing` (Entwicklung), `internal-comms`, `doc-coauthoring`, `academy-guide`, `discernment-nudge`.
