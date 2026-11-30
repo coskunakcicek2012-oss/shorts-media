@@ -71,3 +71,8 @@ Neu installiert in `.claude/skills/` (Apache-2.0, 1:1 vom Original, geprüft –
 
 Bereits vorhanden, daher nicht installiert: `docx`, `pdf`, `pptx`, `xlsx`, `skill-creator` (als `anthropic-skills:*`), `claude-api` (eingebaut), `frontend-design` (im Repo, identisch mit neuestem Stand).
 Nicht relevant: `brand-guidelines` (nur Anthropic-Markenfarben), `algorithmic-art`, `mcp-builder`, `web-artifacts-builder`, `webapp-testing` (Entwicklung), `internal-comms`, `doc-coauthoring`, `academy-guide`, `discernment-nudge`.
+
+## Geprüft und bewusst nicht installiert (2026-11-30)
+- `maya-mcp` (MCP-Server für Autodesk Maya): braucht eine lokale, kostenpflichtige Maya-Installation. Für Shorts zu aufwendig; 3D läuft bei uns über Higgsfield und HyperFrames. Neu prüfen, falls das Team Maya einsetzt.
+- `anthropics/claude-cookbooks`: Code-Beispiele für Entwickler, keine passenden Skills.
+- `anthropics/prompt-eng-interactive-tutorial`: kein Skill; Inhalt zusammengefasst in `PROMPT-LEITFADEN.md`.
