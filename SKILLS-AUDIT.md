@@ -76,3 +76,11 @@ Nicht relevant: `brand-guidelines` (nur Anthropic-Markenfarben), `algorithmic-ar
 - `maya-mcp` (MCP-Server für Autodesk Maya): braucht eine lokale, kostenpflichtige Maya-Installation. Für Shorts zu aufwendig; 3D läuft bei uns über Higgsfield und HyperFrames. Neu prüfen, falls das Team Maya einsetzt.
 - `anthropics/claude-cookbooks`: Code-Beispiele für Entwickler, keine passenden Skills.
 - `anthropics/prompt-eng-interactive-tutorial`: kein Skill; Inhalt zusammengefasst in `PROMPT-LEITFADEN.md`.
+
+## Update 2026-12-06 – earshot (Leonxlnx/earshot @ `7a7f7c5`, MIT)
+Installiert in `.claude/skills/`:
+- `earshot` – Soundeffekte per Textbefehl: über 900 Sounds (UI-Klicks, Whooshes, Foley, Ambience, Game-Sounds, Drums). Wird bei jedem Aufruf neu berechnet, frei nutzbar auch kommerziell, ohne Namensnennung. Kann außerdem Audio „anhören“ und beschreiben.
+- `real-sound` – kompletter Ablauf für den Soundtrack von Code-Videos (z. B. HyperFrames): Cue-Liste, Musik und Effekte aus lizenzierten Quellen (Freesound, Mixkit) inkl. Lizenzprüfung, Mischung, Mastering, Credits.
+
+Geprüft: Skripte rufen nur ffmpeg/ffprobe auf und laden für die Lizenzprüfung Seiten von Freesound/Mixkit. Keine Installationsskripte aus dem Netz.
+**Voraussetzung:** Die Skills brauchen das Programm `earshot` (`pip install "earshot @ git+https://github.com/Leonxlnx/earshot"`, Python 3.10+, ffmpeg für mp3/ogg). Es ist noch nicht installiert. Optionales Hören per Google Gemini nur mit eigenem Schlüssel und ausdrücklicher Zustimmung (Audio wird dann zu Google hochgeladen).
