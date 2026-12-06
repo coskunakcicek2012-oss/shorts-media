@@ -84,3 +84,4 @@ Installiert in `.claude/skills/`:
 
 Geprüft: Skripte rufen nur ffmpeg/ffprobe auf und laden für die Lizenzprüfung Seiten von Freesound/Mixkit. Keine Installationsskripte aus dem Netz.
 **Voraussetzung:** Die Skills brauchen das Programm `earshot` (`pip install "earshot @ git+https://github.com/Leonxlnx/earshot"`, Python 3.10+, ffmpeg für mp3/ogg). Es ist noch nicht installiert. Optionales Hören per Google Gemini nur mit eigenem Schlüssel und ausdrücklicher Zustimmung (Audio wird dann zu Google hochgeladen).
+- `sfxwright` (m4bwav/sfxwright @ `5fc118b`, MIT): geprüft, unbedenklich, aber kein Mehrwert – überschneidet sich mit `earshot` + `real-sound` (Sound-Erzeugung, Prüfung, Lizenzen). Neu prüfen, falls wir Stable Audio über einen eigenen ComfyUI-Server nutzen.
