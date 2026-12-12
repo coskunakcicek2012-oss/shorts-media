@@ -9,9 +9,16 @@
         "source": "github",
         "repo": "heygen-com/hyperframes"
       }
+    },
+    "claude-video-vision": {
+      "source": {
+        "source": "github",
+        "repo": "jordanrendric/claude-video-vision"
+      }
     }
   },
   "enabledPlugins": {
-    "hyperframes@hyperframes": true
+    "hyperframes@hyperframes": true,
+    "claude-video-vision@claude-video-vision": true
   }
 }
